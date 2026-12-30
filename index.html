@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học nốt Violin</title>
+  <meta name="claude:search" content="Ứng dụng tự học đọc nốt violin: xem nốt trên khuông nhạc rồi bấm đúng vị trí trên cần đàn. Có luyện thế tay 1 đến 5, số ngón, âm thanh và góc nhìn của người kéo đàn.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Học nốt Violin</h1>
+    <nav>
+      <button type="button" data-mode="learn">Học thế tay</button>
+      <button type="button" data-mode="quiz">Luyện tập</button>
+      <button type="button" data-mode="explore">Khám phá</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="top-row">
+    <section class="card" id="learn-card">
+      <div class="learn-head">
+        <div id="learn-positions">
+          <button type="button" data-position="1">Thế 1</button>
+          <button type="button" data-position="2">Thế 2</button>
+          <button type="button" data-position="3">Thế 3</button>
+          <button type="button" data-position="4">Thế 4</button>
+          <button type="button" data-position="5">Thế 5</button>
+        </div>
+        <span>Ngón 1 = trỏ, 2 = giữa, 3 = áp út, 4 = út. Bấm vào nốt để nghe.</span>
+      </div>
+      <p id="placement"></p>
+      <svg id="learn-staff" viewBox="0 0 1000 262" role="img" aria-label="Các nốt của thế tay"></svg>
+    </section>
+
+    <section class="card question" id="question-card">
+      <svg id="staff" viewBox="0 0 360 250" role="img" aria-label="Khuông nhạc"></svg>
+      <div>
+        <p id="prompt"></p>
+        <p id="feedback" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="listen">🔊 Nghe nốt</button>
+          <button type="button" id="reveal">Xem đáp án</button>
+          <button type="button" id="howto">Cách đặt tay</button>
+          <button type="button" id="next" class="primary">Nốt tiếp theo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="pov-card">
+      <svg id="pov" viewBox="0 0 600 430" role="img" aria-label="Cây đàn nhìn từ vị trí người kéo"></svg>
+      <p class="tip">Nhìn từ cằm bạn: dây Sol bên trái, dây Mi bên phải.</p>
+    </section>
+    </div>
+
+    <section class="card board-wrap">
+      <svg id="board" viewBox="-165 -72 1600 398" role="group" aria-label="Cần đàn violin"></svg>
+    </section>
+
+    <section class="card" id="chart-card">
+      <table id="chart"></table>
+      <p class="tip">Bảng dùng các nốt không dấu hoá. Gặp ♯ thì nhích ngón đó nửa cung về phía ngựa đàn, gặp ♭ thì lùi nửa cung về phía đầu cần.</p>
+    </section>
+
+    <div class="bottom" id="settings-row">
+      <section class="card settings">
+        <fieldset>
+          <legend>Thế tay muốn ôn</legend>
+          <label><input type="checkbox" name="position" value="1"> Thế 1</label>
+          <label><input type="checkbox" name="position" value="2"> Thế 2</label>
+          <label><input type="checkbox" name="position" value="3"> Thế 3</label>
+          <label><input type="checkbox" name="position" value="4"> Thế 4</label>
+          <label><input type="checkbox" name="position" value="5"> Thế 5</label>
+        </fieldset>
+        <fieldset>
+          <legend>Dây muốn luyện</legend>
+          <label><input type="checkbox" name="string" value="G"> Sol (G)</label>
+          <label><input type="checkbox" name="string" value="D"> Rê (D)</label>
+          <label><input type="checkbox" name="string" value="A"> La (A)</label>
+          <label><input type="checkbox" name="string" value="E"> Mi (E)</label>
+        </fieldset>
+        <fieldset class="options">
+          <legend>Tuỳ chọn</legend>
+          <label><input type="checkbox" id="accidentals"> Có nốt thăng ♯ / giáng ♭</label>
+          <label><input type="checkbox" id="highlight"> Tô vùng tay của thế đang hỏi</label>
+          <label><input type="checkbox" id="fingers"> Hiện số ngón 1–4 của thế đang hỏi</label>
+          <label><input type="checkbox" id="showHand"> Hiện ngón tay</label>
+          <label><input type="checkbox" id="showPov"> Hiện góc nhìn người kéo</label>
+          <label><input type="checkbox" id="tapes"> Hiện vạch dán trên đàn</label>
+          <label><input type="checkbox" id="names"> Hiện tên nốt khi ra đề</label>
+          <label><input type="checkbox" id="flip"> Đảo dây (Sol ở trên)</label>
+          <label><input type="checkbox" id="sound"> Phát âm thanh</label>
+        </fieldset>
+      </section>
+
+      <section class="card stats" id="stats">
+        <div><b id="correct">0</b><span>đúng ngay</span></div>
+        <div><b id="total">0</b><span>đã làm</span></div>
+        <div><b id="rate">–</b><span>tỉ lệ</span></div>
+        <div><b id="streak">0</b><span>chuỗi đúng</span></div>
+        <div><b id="best">0</b><span>kỷ lục</span></div>
+        <p id="weak"></p>
+        <button type="button" id="reset">Xoá điểm</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="notes.js"></script>
+  <script src="violin.js"></script>
+  <script src="hand.js"></script>
+  <script src="pov.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
